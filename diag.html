@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>diag</title>
+<style>body{font:16px system-ui;padding:24px;line-height:1.6}</style>
+</head><body>
+<h2>Diagnostic installation</h2>
+<pre id="out">…</pre>
+<script>
+let bip = false;
+addEventListener('beforeinstallprompt', e => { bip = true; e.preventDefault(); render(); });
+function render() {
+  document.getElementById('out').textContent =
+    'beforeinstallprompt : ' + (bip ? 'OUI' : 'non') + '\n' +
+    'navigator.install : ' + (typeof navigator.install) + '\n' +
+    'display-mode standalone : ' + matchMedia('(display-mode: standalone)').matches + '\n' +
+    'HTTPS : ' + (location.protocol === 'https:') + '\n' +
+    'SW controller : ' + (!!navigator.serviceWorker.controller) + '\n' +
+    'UA : ' + navigator.userAgent;
+}
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(()=>setTimeout(render,1500)).catch(e=>console.log(e));
+setTimeout(render, 4000);
+</script>
+</body></html>
