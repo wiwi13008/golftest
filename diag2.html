@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest2.json">
+<title>diag2</title>
+<style>body{font:15px system-ui;padding:20px;line-height:1.5}</style>
+</head><body>
+<h2>Diag 2 (manifest minimal)</h2>
+<pre id="out">…</pre>
+<script>
+let bip = false;
+addEventListener('beforeinstallprompt', e => { bip = true; e.preventDefault(); render(); });
+function render(){ document.getElementById('out').textContent =
+  'beforeinstallprompt : ' + (bip?'OUI':'non') + '\n' +
+  'manifest2 : ' + (document.querySelector('link[rel=manifest]').href); }
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+setTimeout(render, 5000);
+</script></body></html>
